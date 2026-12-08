@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryScope Auditor — демонстрационный отчёт</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#101319;color:#f0f3f7}
+*{box-sizing:border-box}body{max-width:980px;margin:0 auto;padding:32px 18px 70px;line-height:1.55}
+h1{font-size:clamp(25px,4vw,36px);margin-bottom:6px}h2{font-size:20px;margin-top:36px}
+small,.muted{color:#acb7c5}.intro{max-width:760px}
+.panel{padding:18px;border:1px solid #3b4655;border-radius:12px;background:#171d25}
+.map{display:grid;gap:14px;max-width:720px}
+.node{padding:12px 15px;border-left:4px solid #536a83;border-radius:6px;background:#202733}
+.node.warn{border-color:#e4b45c}.node.critical{border-color:#e87575}
+.arrow{color:#9baac0;margin:-12px 0 -12px 30px}
+a{color:#b4d7ff}mark{color:#161616;padding:.08em .12em;border-radius:3px;box-decoration-break:clone}
+.s1{background:#f9dd7b}.s2{background:#f9ae6a}.s3{background:#ee8888}
+.para{margin:0 0 16px}.paragraph-number{display:inline-block;width:36px;color:#99aac0;font-size:13px}
+.tag{color:#e8c67b;font-size:13px;white-space:nowrap}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 8px;text-align:left;border-bottom:1px solid #3b4655;vertical-align:top}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:14px;height:14px;display:inline-block;border-radius:3px}
+footer{margin-top:32px;font-size:13px;color:#b5c0cb}
+@media(max-width:600px){body{padding:20px 14px}table{display:block;overflow-x:auto}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+<h1>StoryScope Auditor</h1>
+<p class="muted">Демонстрационный структурный аудит · v0.2 · условный текст, не реальная публикация</p>
+<p class="intro">Главная оценка: текст содержит конкретную инструкцию о фактчекинге, но вводит её через избыточные обобщения и завершает шаблонным выводом. Это редакторские риски, а не признаки, позволяющие установить авторство.</p>
+</header>
+<section aria-labelledby="structure">
+<h2 id="structure">01. Карта архитектуры</h2>
+<div class="panel map">
+<div class="node"><b>Абзац 1 · Постановка темы</b><div class="muted">ИИ в работе редакций · замечаний нет</div></div>
+<div class="arrow" aria-hidden="true">↓ последовательность</div>
+<div class="node critical"><b>Абзац 2 · Усиление тезиса</b><div class="muted"><a href="#R01">R01</a> — необоснованная универсальность; <a href="#R02">R02</a> — гипербола</div></div>
+<div class="arrow" aria-hidden="true">↓ последовательность, связь с выводом не доказана</div>
+<div class="node"><b>Абзац 3 · Конкретное действие</b><div class="muted">Сверить цитату с первоисточником · сохранить</div></div>
+<div class="arrow" aria-hidden="true">↓ последовательность</div>
+<div class="node warn"><b>Абзац 4 · Заключение</b><div class="muted"><a href="#R03">R03</a> — универсальный вывод без нового содержания</div></div>
+</div>
+</section>
+<section aria-labelledby="heatmap">
+<h2 id="heatmap">02. Подсветка исходного текста</h2>
+<div class="legend"><span><i class="swatch s1"></i> 1 · локальная</span><span><i class="swatch s2"></i> 2 · существенная</span><span><i class="swatch s3"></i> 3 · критическая</span></div>
+<div class="panel" style="margin-top:14px">
+<p class="para"><span class="paragraph-number">01</span>Искусственный интеллект становится частью профессиональной работы редакций.</p>
+<p class="para"><span class="paragraph-number">02</span><a href="#R01"><mark class="s2">Сегодня как никогда важно</mark></a> понимать масштаб происходящих изменений. <a href="#R02"><mark class="s3">Эти перемены фундаментально меняют всё, что мы знали о журналистике.</mark></a></p>
+<p class="para"><span class="paragraph-number">03</span>Ответственность за проверку фактов остаётся у редактора. Например, перед публикацией необходимо открыть первоисточник и сверить цитату.</p>
+<p class="para"><span class="paragraph-number">04</span><a href="#R03"><mark class="s1">Таким образом, искусственный интеллект открывает новые возможности, но одновременно создаёт новые вызовы.</mark></a></p>
+</div>
+</section>
+<section aria-labelledby="findings">
+<h2 id="findings">03. Реестр замечаний</h2>
+<div class="panel">
+<table><thead><tr><th>ID</th><th>Абзац</th><th>Измерение</th><th>Проблема</th><th>Действие</th></tr></thead>
+<tbody>
+<tr id="R01"><td><b>R01</b></td><td>2</td><td>SY · 2</td><td>Формула актуальности без фактического основания; уверенность: высокая</td><td>Убрать усилитель или подкрепить датированным фактом.</td></tr>
+<tr id="R02"><td><b>R02</b></td><td>2</td><td>PL · 3</td><td>«Всё» — неподкреплённое обобщение; уверенность: высокая</td><td>Назвать конкретные процессы и границы изменений.</td></tr>
+<tr id="R03"><td><b>R03</b></td><td>4</td><td>ST · 1</td><td>Вывод не добавляет содержания; уверенность: средняя</td><td>Заменить на содержательное следствие или удалить.</td></tr>
+</tbody></table>
+</div>
+</section>
+<footer>Все примеры и оценки придуманы для демонстрации интерфейса. Цвет обозначает серьёзность редакторской проблемы, не вероятность ИИ-авторства. Исходный текст сохранён дословно. Нет внешних скриптов и сетевых запросов.</footer>
+</body></html>
